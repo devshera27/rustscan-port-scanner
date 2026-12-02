@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RustScan — Login</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- LOGIN PAGE -->
+  <div class="page active" id="page-login">
+    <div class="terminal-frame">
+      <div class="titlebar">
+        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        <span class="titlebar-label">rustscan — authenticate</span>
+      </div>
+      <div class="login-body">
+        <div class="brand">
+          <div class="brand-icon">&lt;/&gt;</div>
+          <h1 class="brand-name">RustScan</h1>
+          <p class="brand-sub">Network Port Scanner v2.3.0</p>
+        </div>
+        <div class="terminal-line">
+          <span class="prompt">root@rustscan:~$</span>
+          <span class="typed" id="typedText"></span>
+          <span class="cursor">█</span>
+        </div>
+        <div class="form-wrap">
+          <div class="field-group">
+            <label class="field-label" for="l-user">USERNAME</label>
+            <div class="input-wrap">
+              <span class="input-icon">◇</span>
+              <input class="field-input" type="text" id="l-user" placeholder="enter username" autocomplete="off" spellcheck="false"/>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="l-pass">PASSWORD</label>
+            <div class="input-wrap">
+              <span class="input-icon">■</span>
+              <input class="field-input" type="password" id="l-pass" placeholder="enter password" autocomplete="off"/>
+              <button class="toggle-pw" id="togglePwLogin" type="button" aria-label="Show password">👁</button>
+            </div>
+          </div>
+          <div class="options-row">
+            <label class="checkbox-wrap">
+              <input type="checkbox" id="rememberMe"/>
+              <span class="checkmark"></span>
+              Remember session
+            </label>
+            <a class="link" href="#" id="goForgot">Forgot password?</a>
+          </div>
+          <button class="primary-btn" id="loginBtn" type="button">
+            <span id="loginBtnText">▶ AUTHENTICATE</span>
+            <span id="loginBtnLoader" class="btn-loader hidden"></span>
+          </button>
+          <p class="msg error hidden" id="loginError"></p>
+          <p class="msg success hidden" id="loginSuccess"></p>
+          <p class="switch-msg">No account? <a class="link" href="#" id="goRegister">Register here</a></p>
+        </div>
+        <p class="footer-note">Authorized personnel only — all access is logged.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- REGISTER PAGE -->
+  <div class="page" id="page-register">
+    <div class="terminal-frame">
+      <div class="titlebar">
+        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        <span class="titlebar-label">rustscan — create account</span>
+      </div>
+      <div class="login-body">
+        <div class="brand">
+          <div class="brand-icon">&lt;/&gt;</div>
+          <h1 class="brand-name">Register</h1>
+          <p class="brand-sub">Create your RustScan account</p>
+        </div>
+        <div class="form-wrap">
+          <div class="field-group">
+            <label class="field-label" for="r-name">FULL NAME</label>
+            <div class="input-wrap">
+              <span class="input-icon">◇</span>
+              <input class="field-input" type="text" id="r-name" placeholder="John Doe" autocomplete="off"/>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="r-email">EMAIL</label>
+            <div class="input-wrap">
+              <span class="input-icon">@</span>
+              <input class="field-input" type="email" id="r-email" placeholder="you@example.com" autocomplete="off"/>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="r-user">USERNAME</label>
+            <div class="input-wrap">
+              <span class="input-icon">◇</span>
+              <input class="field-input" type="text" id="r-user" placeholder="choose a username" autocomplete="off" spellcheck="false"/>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="r-pass">PASSWORD</label>
+            <div class="input-wrap">
+              <span class="input-icon">■</span>
+              <input class="field-input" type="password" id="r-pass" placeholder="min. 6 characters" autocomplete="off"/>
+              <button class="toggle-pw" id="togglePwReg" type="button" aria-label="Show password">👁</button>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="r-pass2">CONFIRM PASSWORD</label>
+            <div class="input-wrap">
+              <span class="input-icon">■</span>
+              <input class="field-input" type="password" id="r-pass2" placeholder="repeat password" autocomplete="off"/>
+            </div>
+          </div>
+          <button class="primary-btn" id="registerBtn" type="button">
+            <span id="regBtnText">▶ CREATE ACCOUNT</span>
+            <span id="regBtnLoader" class="btn-loader hidden"></span>
+          </button>
+          <p class="msg error hidden" id="regError"></p>
+          <p class="msg success hidden" id="regSuccess"></p>
+          <p class="switch-msg">Already have an account? <a class="link" href="#" id="goLogin">Sign in</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORGOT PASSWORD PAGE -->
+  <div class="page" id="page-forgot">
+    <div class="terminal-frame">
+      <div class="titlebar">
+        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        <span class="titlebar-label">rustscan — reset password</span>
+      </div>
+      <div class="login-body">
+        <div class="brand">
+          <div class="brand-icon">&lt;/&gt;</div>
+          <h1 class="brand-name">Reset</h1>
+          <p class="brand-sub">Password recovery</p>
+        </div>
+
+        <!-- Step 1: Email -->
+        <div class="form-wrap" id="forgot-step1">
+          <p class="step-info">Enter your registered email. We'll send an OTP code.</p>
+          <div class="field-group">
+            <label class="field-label" for="f-email">EMAIL ADDRESS</label>
+            <div class="input-wrap">
+              <span class="input-icon">@</span>
+              <input class="field-input" type="email" id="f-email" placeholder="you@example.com" autocomplete="off"/>
+            </div>
+          </div>
+          <button class="primary-btn" id="sendOtpBtn" type="button">▶ SEND OTP</button>
+          <p class="msg error hidden" id="forgotError1"></p>
+        </div>
+
+        <!-- Step 2: OTP -->
+        <div class="form-wrap hidden" id="forgot-step2">
+          <p class="step-info">Enter the 6-digit OTP sent to your email.</p>
+          <div class="otp-wrap">
+            <input class="otp-input" type="text" maxlength="1" data-idx="0"/>
+            <input class="otp-input" type="text" maxlength="1" data-idx="1"/>
+            <input class="otp-input" type="text" maxlength="1" data-idx="2"/>
+            <input class="otp-input" type="text" maxlength="1" data-idx="3"/>
+            <input class="otp-input" type="text" maxlength="1" data-idx="4"/>
+            <input class="otp-input" type="text" maxlength="1" data-idx="5"/>
+          </div>
+          <p class="otp-hint">Demo OTP: <span class="c-green" id="demoOtp"></span></p>
+          <button class="primary-btn" id="verifyOtpBtn" type="button">▶ VERIFY OTP</button>
+          <p class="msg error hidden" id="forgotError2"></p>
+        </div>
+
+        <!-- Step 3: New password -->
+        <div class="form-wrap hidden" id="forgot-step3">
+          <p class="step-info">Set your new password.</p>
+          <div class="field-group">
+            <label class="field-label" for="f-newpass">NEW PASSWORD</label>
+            <div class="input-wrap">
+              <span class="input-icon">■</span>
+              <input class="field-input" type="password" id="f-newpass" placeholder="min. 6 characters" autocomplete="off"/>
+            </div>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="f-newpass2">CONFIRM PASSWORD</label>
+            <div class="input-wrap">
+              <span class="input-icon">■</span>
+              <input class="field-input" type="password" id="f-newpass2" placeholder="repeat password" autocomplete="off"/>
+            </div>
+          </div>
+          <button class="primary-btn" id="resetPassBtn" type="button">▶ RESET PASSWORD</button>
+          <p class="msg error hidden" id="forgotError3"></p>
+          <p class="msg success hidden" id="forgotSuccess3"></p>
+        </div>
+
+        <p class="switch-msg"><a class="link" href="#" id="goLoginFromForgot">← Back to login</a></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD PAGE -->
+  <div class="page" id="page-dashboard">
+    <div class="dashboard">
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="sidebar-brand">
+          <span class="brand-icon-sm">&lt;/&gt;</span>
+          <span class="sidebar-title">RustScan</span>
+        </div>
+        <nav class="sidebar-nav">
+          <a class="nav-item active" href="#" data-tab="scanner">
+            <span class="nav-icon">⬡</span> Scanner
+          </a>
+          <a class="nav-item" href="#" data-tab="history">
+            <span class="nav-icon">≡</span> Scan History
+          </a>
+          <a class="nav-item" href="#" data-tab="portref">
+            <span class="nav-icon">◈</span> Port Reference
+          </a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="user-pill" id="userPill">
+            <span class="user-avatar" id="userAvatar">A</span>
+            <span class="user-name" id="userNameDisplay">admin</span>
+          </div>
+          <button class="logout-btn" id="logoutBtn">⏻ Logout</button>
+        </div>
+      </aside>
+
+      <!-- Main content -->
+      <main class="dash-main">
+
+        <!-- SCANNER TAB -->
+        <div class="tab-content active" id="tab-scanner">
+          <div class="dash-header">
+            <h2 class="dash-title">Port Scanner</h2>
+            <p class="dash-sub">Scan a target host for open ports</p>
+          </div>
+
+          <div class="scan-controls">
+            <div class="ctrl-group" style="flex:2;min-width:160px">
+              <span class="ctrl-label">TARGET HOST / IP</span>
+              <input class="ctrl-input" id="d-target" type="text" placeholder="192.168.1.1 or hostname" value="scanme.nmap.org"/>
+            </div>
+            <div class="ctrl-group" style="flex:1;min-width:100px">
+              <span class="ctrl-label">PORT RANGE</span>
+              <input class="ctrl-input" id="d-range" type="text" placeholder="1-1024" value="1-1024"/>
+            </div>
+            <div class="ctrl-group" style="flex:1;min-width:110px">
+              <span class="ctrl-label">SCAN TYPE</span>
+              <select class="ctrl-select" id="d-type">
+                <option value="tcp">TCP Connect</option>
+                <option value="stealth">Stealth SYN</option>
+                <option value="udp">UDP Scan</option>
+                <option value="full">Full Range</option>
+              </select>
+            </div>
+            <div class="ctrl-group" style="flex:1;min-width:90px">
+              <span class="ctrl-label">THREADS</span>
+              <select class="ctrl-select" id="d-threads">
+                <option value="100">100</option>
+                <option value="500" selected>500</option>
+                <option value="1000">1000</option>
+                <option value="5000">5000</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px;align-self:flex-end">
+              <button class="primary-btn sm" id="startScanBtn">▶ SCAN</button>
+              <button class="secondary-btn sm" id="clearScanBtn">CLEAR</button>
+            </div>
+          </div>
+
+          <div class="progress-wrap" id="d-progressWrap" style="display:none">
+            <div class="progress-fill" id="d-progressBar"></div>
+          </div>
+
+          <div class="terminal-output" id="d-terminal">
+            <div class="t-line t-purple">╔══════════════════════════════════════════════════╗</div>
+            <div class="t-line t-purple">║  &lt;/&gt;  RustScan v2.3.0 — Ready                   ║</div>
+            <div class="t-line t-purple">╚══════════════════════════════════════════════════╝</div>
+            <div class="t-line t-gray">  Enter target and click SCAN to begin.</div>
+          </div>
+
+          <div class="stats-bar hidden" id="d-stats">
+            <div class="stat"><span class="stat-label">Open</span><span class="stat-val green" id="ds-open">0</span></div>
+            <div class="stat"><span class="stat-label">Closed</span><span class="stat-val red" id="ds-closed">0</span></div>
+            <div class="stat"><span class="stat-label">Filtered</span><span class="stat-val yellow" id="ds-filtered">0</span></div>
+            <div class="stat"><span class="stat-label">Duration</span><span class="stat-val" id="ds-time">0s</span></div>
+            <div class="stat"><span class="stat-label">Speed</span><span class="stat-val" id="ds-speed">0/s</span></div>
+          </div>
+        </div>
+
+        <!-- HISTORY TAB -->
+        <div class="tab-content" id="tab-history">
+          <div class="dash-header">
+            <h2 class="dash-title">Scan History</h2>
+            <p class="dash-sub">All previous scans stored locally</p>
+          </div>
+          <div style="display:flex;justify-content:flex-end;margin-bottom:12px">
+            <button class="secondary-btn sm" id="clearHistoryBtn">✕ Clear History</button>
+          </div>
+          <div id="historyList"><p class="empty-msg">No scans yet. Run a scan to see history.</p></div>
+        </div>
+
+        <!-- PORT REFERENCE TAB -->
+        <div class="tab-content" id="tab-portref">
+          <div class="dash-header">
+            <h2 class="dash-title">Port Reference</h2>
+            <p class="dash-sub">Common ports and their risk levels</p>
+          </div>
+          <div class="portref-search-wrap">
+            <input class="ctrl-input" id="portSearch" type="text" placeholder="Search port number or service name..."/>
+          </div>
+          <div class="portref-table-wrap">
+            <table class="portref-table" id="portRefTable">
+              <thead>
+                <tr>
+                  <th>Port</th>
+                  <th>Service</th>
+                  <th>Protocol</th>
+                  <th>Risk</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody id="portRefBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
